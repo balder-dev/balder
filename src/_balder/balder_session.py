@@ -6,6 +6,7 @@ import sys
 import inspect
 import pathlib
 import argparse
+import textwrap
 import balder
 from _balder.balder_plugin import BalderPlugin
 from _balder.plugin_manager import PluginManager
@@ -323,6 +324,14 @@ class BalderSession:
         print_rect_row("BALDER Testsystem")
         sys_version = sys.version.replace('\n', '')
         print_rect_row(f" python version {sys_version} | balder version {balder.__version__}")
+        plugin_names = [
+            f"`{plugin.__class__.__module__}.{plugin.__class__.__qualname__}`"
+            for plugin in self.plugin_manager.all_plugins
+        ]
+        for row in textwrap.wrap(", ".join(plugin_names) or "none", width=line_length - 3,
+                                 initial_indent=" plugins: ", subsequent_indent=" " * len(" plugins: "),
+                                 break_on_hyphens=False):
+            print_rect_row(row)
         print("+" + "-" * (line_length - 2) + "+")
         print(f"Collect {len(self.all_collected_setups)} Setups and {len(self.all_collected_scenarios)} Scenarios")
         if not self.collect_only:

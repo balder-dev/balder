@@ -58,6 +58,7 @@ class Base0EnvtesterClass(ABC):
         re_expression = r"""^\+[-]+\+
 \| BALDER Testsystem\s+\|
 \|  python version .+? \| balder version .+?\s*\|
+\|  plugins: `env\.balderglob\.MyErrorThrowingPlugin`\s+\|
 \+[-]+\+
 """
         re_expression += f"Collect {expected_setups} Setups and {expected_scenarios} Scenarios"
