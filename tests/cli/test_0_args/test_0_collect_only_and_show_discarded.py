@@ -23,7 +23,7 @@ class Test0CollectOnlyAndShowDiscarded(Base0EnvtesterClass):
     def validate_printed_output(self, stdout: str) -> bool:
         assert self._check_header_of_stdout(stdout, 2, 2), \
             f"problems within header output"
-        assert len(stdout.splitlines()) == 5, f"detect more output lines (={len(stdout.splitlines())}) than expected"
+        assert len(stdout.splitlines()) == 6, f"detect more output lines (={len(stdout.splitlines())}) than expected"
         return True
 
     @staticmethod

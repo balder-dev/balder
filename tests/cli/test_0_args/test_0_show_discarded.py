@@ -23,7 +23,7 @@ class Test0ShowDiscarded(Base0EnvtesterClass):
             f"problems within header output"
 
         stdout_lines = stdout.splitlines()
-        assert stdout_lines[7] == "================================================== START TESTSESSION ==================================================="
+        assert stdout_lines[8] == "================================================== START TESTSESSION ==================================================="
 
         expected_output = [
             (
@@ -97,7 +97,7 @@ class Test0ShowDiscarded(Base0EnvtesterClass):
             )
         ]
 
-        assert compare_tree_output_lines(stdout_lines[8:-2], expected_output=expected_output), \
+        assert compare_tree_output_lines(stdout_lines[9:-2], expected_output=expected_output), \
             f"difference within current output and expected output detected"
 
         assert stdout_lines[-2] == "================================================== FINISH TESTSESSION =================================================="

@@ -23,8 +23,8 @@ class Test0ResolveOnly(Base0EnvtesterClass):
     def validate_printed_output(self, stdout: str) -> bool:
         assert self._check_header_of_stdout(stdout, 2, 2, 2), f"problems within header output"
         remaining_lines = stdout.splitlines()
-        assert remaining_lines[7] == "RESOLVING OVERVIEW"
-        split_blocks = "\n".join(remaining_lines[8:]).strip().split('\n\n')
+        assert remaining_lines[8] == "RESOLVING OVERVIEW"
+        split_blocks = "\n".join(remaining_lines[9:]).strip().split('\n\n')
         assert len(split_blocks) == 2
 
         expected_blocks = [
